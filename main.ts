@@ -640,7 +640,7 @@ function main(): void {
   drawTicker();
 
   const here = path.dirname(fileURLToPath(import.meta.url));
-  const outDir = path.join(here, 'out');
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? path.join(here, 'out');
   fs.mkdirSync(outDir, { recursive: true });
   const outPath = path.join(outDir, 'entry.png');
   const png = encodePng();
